@@ -1,6 +1,7 @@
 <?php
 session_start();
 include('includes/config.php');
+include('includes/mail.inc.php');
 include('includes/checklogin.php');
 check_login();
 //code for registration
@@ -35,7 +36,25 @@ if (isset($_POST['submit'])) {
 	$stmt = $mysqli->prepare($query);
 	$rc = $stmt->bind_param('iiiisisissssisississsisssi', $roomno, $seater, $feespm, $foodstatus, $stayfrom, $duration, $course, $regno, $fname, $mname, $lname, $gender, $contactno, $emailid, $emcntno, $gurname, $gurrelation, $gurcntno, $caddress, $ccity, $cstate, $cpincode, $paddress, $pcity, $pstate, $ppincode);
 	$stmt->execute();
-	echo "<script>alert('Student Succssfully register');</script>";
+
+	// send mail 
+	$subject = "Hostel Registration Confirmation";
+	$message = "
+    <p>Dear {$fname},</p>
+
+    <p>Your hostel registration has been successfully completed.</p>
+
+    <p>Thank you,<br>
+    Accra Technical University</p>
+
+    <p>
+        Follow this link to make payment: <br>
+        <a href='https://paystack.shop/pay/qo5rx14b68'>Click here to pay</a>
+    </p>
+";
+
+	$response = sendMail($emailid, $subject, $message);
+	echo "<script>alert('Student Successfully registered');</script>";
 }
 ?>
 
