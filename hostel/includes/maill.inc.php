@@ -2,7 +2,7 @@
 # Include this in mail.inc.php or wherever you handle email sending
 
 function sendMail($to, $subject, $message) {
-    $apiKey = "5a2f2bf0393e968f2901d385c9d6e559-5a4acb93-a79795dd";
+    $apiKey = "";
     $domain = "traid.fundedge.tech"; // e.g. mg.yourdomain.com
 
     $ch = curl_init();
