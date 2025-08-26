@@ -3,7 +3,7 @@
 
 function sendMail($to, $subject, $message) {
     $apiKey = "";
-    $domain = "traid.fundedge.tech"; // e.g. mg.yourdomain.com
+    $domain = ""; // e.g. mg.yourdomain.com
 
     $ch = curl_init();
 
