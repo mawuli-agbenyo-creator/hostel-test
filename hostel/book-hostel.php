@@ -37,9 +37,22 @@ if (isset($_POST['submit'])) {
 	$rc = $stmt->bind_param('iiiisisissssisississsisssi', $roomno, $seater, $feespm, $foodstatus, $stayfrom, $duration, $course, $regno, $fname, $mname, $lname, $gender, $contactno, $emailid, $emcntno, $gurname, $gurrelation, $gurcntno, $caddress, $ccity, $cstate, $cpincode, $paddress, $pcity, $pstate, $ppincode);
 	$stmt->execute();
 
-	// send mail
+	// send mail 
 	$subject = "Hostel Registration Confirmation";
-	$message = "Dear $fname,\n\nYour hostel registration has been successfully completed.\n\nThank you,\nAccra Technical University";
+	$message = "
+    <p>Dear {$fname},</p>
+
+    <p>Your hostel registration has been successfully completed.</p>
+
+    <p>Thank you,<br>
+    Accra Technical University</p>
+
+    <p>
+        Follow this link to make payment: <br>
+        <a href='https://paystack.shop/pay/qo5rx14b68'>Click here to pay</a>
+    </p>
+";
+
 	$response = sendMail($emailid, $subject, $message);
 	echo "<script>alert('Student Successfully registered');</script>";
 }
